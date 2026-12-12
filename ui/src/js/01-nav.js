@@ -33,24 +33,36 @@
   })
 
   var versionSelector = navContainer.querySelector('.nav-version-selector')
-  if (versionSelector) {
-    var versionToggle = versionSelector.querySelector('.nav-version-selector-toggle')
-    versionToggle.addEventListener('click', function (e) {
+  var versionToggle = versionSelector && versionSelector.querySelector('.nav-version-selector-toggle')
+  if (versionSelector && versionToggle) {
+    versionToggle.addEventListener('click', function () {
       var expanded = versionSelector.classList.toggle('is-active')
       versionToggle.setAttribute('aria-expanded', String(expanded))
-      e.stopPropagation()
     })
-    document.addEventListener('click', function () {
-      versionSelector.classList.remove('is-active')
-      versionToggle.setAttribute('aria-expanded', 'false')
-    })
+    document.addEventListener(
+      'click',
+      function (e) {
+        if (!versionSelector.contains(e.target)) closeVersionMenu()
+      },
+      true
+    )
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        versionSelector.classList.remove('is-active')
-        versionToggle.setAttribute('aria-expanded', 'false')
+      if (e.key === 'Escape' && versionSelector.classList.contains('is-active')) {
+        closeVersionMenu()
         versionToggle.focus()
       }
     })
+    versionSelector.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !versionSelector.contains(e.relatedTarget)) {
+        closeVersionMenu()
+      }
+    })
+  }
+
+  function closeVersionMenu () {
+    if (!versionSelector || !versionToggle) return
+    versionSelector.classList.remove('is-active')
+    versionToggle.setAttribute('aria-expanded', 'false')
   }
 
   // NOTE prevent text from being selected by double click
@@ -146,6 +158,7 @@
 
   function hideNav (e) {
     trapEvent(e)
+    closeVersionMenu()
     var html = document.documentElement
     html.classList.remove('is-clipped--nav')
     navToggle.classList.remove('is-active')
