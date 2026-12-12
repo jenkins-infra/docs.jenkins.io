@@ -1,8 +1,50 @@
 <div class="nav-container"{{#if page.component}} data-component="{{page.component.name}}" data-version="{{page.version}}"{{/if}}>
   <aside class="nav">
     <div class="panels">
+      {{#if (or page.component site.components)}}
+      <div class="nav-version-selector">
+        <div class="nav-version-header">
+          {{#with page.componentVersion}}
+          <h3 class="title"><a href="{{{relativize ./url}}}">{{./title}}</a></h3>
+          {{/with}}
+          <div class="nav-version-control">
+            <button type="button" class="nav-version-selector-toggle" aria-expanded="false" aria-controls="nav-version-menu" aria-label="{{#if page.componentVersion}}Select documentation version or section (current: {{page.componentVersion.displayVersion}}){{else}}Select documentation section{{/if}}">{{#if page.componentVersion}}{{page.componentVersion.displayVersion}}{{else}}Sections{{/if}}</button>
+            <div class="nav-version-menu" id="nav-version-menu">
+              {{#if (and page.component page.component.versions)}}
+              <div class="nav-version-group" role="group" aria-labelledby="nav-versions-label">
+                <span class="nav-version-group-label" id="nav-versions-label">Versions</span>
+                <ul>
+                  {{#each page.component.versions}}
+                  <li class="nav-version-item{{#if (eq this.version @root.page.version)}} is-current{{/if}}">
+                    <a href="{{{relativize ./url}}}"{{#if (eq this.version @root.page.version)}} aria-current="page"{{/if}}>{{./displayVersion}}</a>
+                  </li>
+                  {{/each}}
+                </ul>
+              </div>
+              {{/if}}
+              {{#if site.components}}
+              <div class="nav-version-group" role="group" aria-labelledby="nav-sections-label">
+                <span class="nav-version-group-label" id="nav-sections-label">Sections</span>
+                <ul>
+                  {{#each site.components}}
+                  {{#with (or this.latest this.latestVersion)}}
+                  <li class="nav-version-item{{#if (eq ../name @root.page.component.name)}} is-current{{/if}}">
+                    <a href="{{{relativize ./url}}}"{{#if (eq ../name @root.page.component.name)}} aria-current="true"{{/if}}>
+                      <span class="nav-version-item-label">{{{../title}}}</span>
+                      <span class="nav-version-badge">{{displayVersion}}</span>
+                    </a>
+                  </li>
+                  {{/with}}
+                  {{/each}}
+                </ul>
+              </div>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+      </div>
+      {{/if}}
 {{> nav-menu}}
-{{> nav-explore}}
     </div>
   </aside>
 </div>
