@@ -12,7 +12,6 @@
 
   var menuPanel = navContainer.querySelector('[data-panel=menu]')
   if (!menuPanel) return
-  var explorePanel = navContainer.querySelector('[data-panel=explore]')
 
   var currentPageItem = menuPanel.querySelector('.is-current-page')
   var originalPageItem = currentPageItem
@@ -33,13 +32,37 @@
     }
   })
 
-  if (explorePanel) {
-    explorePanel.querySelector('.context').addEventListener('click', function () {
-      // NOTE logic assumes there are only two panels
-      find(nav, '[data-panel]').forEach(function (panel) {
-        panel.classList.toggle('is-active')
-      })
+  var versionSelector = navContainer.querySelector('.nav-version-selector')
+  var versionToggle = versionSelector && versionSelector.querySelector('.nav-version-selector-toggle')
+  if (versionSelector && versionToggle) {
+    versionToggle.addEventListener('click', function () {
+      var expanded = versionSelector.classList.toggle('is-active')
+      versionToggle.setAttribute('aria-expanded', String(expanded))
     })
+    document.addEventListener(
+      'click',
+      function (e) {
+        if (!versionSelector.contains(e.target)) closeVersionMenu()
+      },
+      true
+    )
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && versionSelector.classList.contains('is-active')) {
+        closeVersionMenu()
+        versionToggle.focus()
+      }
+    })
+    versionSelector.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !versionSelector.contains(e.relatedTarget)) {
+        closeVersionMenu()
+      }
+    })
+  }
+
+  function closeVersionMenu () {
+    if (!versionSelector || !versionToggle) return
+    versionSelector.classList.remove('is-active')
+    versionToggle.setAttribute('aria-expanded', 'false')
   }
 
   // NOTE prevent text from being selected by double click
@@ -135,6 +158,7 @@
 
   function hideNav (e) {
     trapEvent(e)
+    closeVersionMenu()
     var html = document.documentElement
     html.classList.remove('is-clipped--nav')
     navToggle.classList.remove('is-active')
