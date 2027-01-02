@@ -13,9 +13,6 @@ include::user-docs:installing-jenkins:partial$_installation_requirements.adoc[]
 
 On Debian and Debian-based distributions like Ubuntu you can install Jenkins through `apt`.
 
-NOTE: With the release of link:https://www.debian.org/News/2023/20230610[Debian 12], OpenJDK 11 is *no longer* included.
-It has been replaced with link:https://openjdk.org/projects/jdk/17/[OpenJDK 17], which is reflected in the instructions below.
-
 === Long Term Support release
 
 A https://www.jenkins.io/download/lts[LTS (Long-Term Support) release] is chosen every 12 weeks from the stream of regular releases as the stable release for that time period.
@@ -24,7 +21,7 @@ It can be installed from the link:https://pkg.jenkins.io/debian-stable/[`debian-
 [source,bash]
 ----
 sudo wget -O /usr/share/keyrings/jenkins-keyring.asc \
-  https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+  https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
 echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
   https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
   /etc/apt/sources.list.d/jenkins.list > /dev/null
@@ -40,7 +37,7 @@ It can be installed from the link:https://pkg.jenkins.io/debian/[`debian` apt re
 [source,bash]
 ----
 sudo wget -O /usr/share/keyrings/jenkins-keyring.asc \
-  https://pkg.jenkins.io/debian/jenkins.io-2023.key
+  https://pkg.jenkins.io/debian/jenkins.io-2026.key
 echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
   https://pkg.jenkins.io/debian binary/ | sudo tee \
   /etc/apt/sources.list.d/jenkins.list > /dev/null
@@ -81,15 +78,15 @@ Additionally, xref:platform-information:support-policy-java.adoc[not all Java ve
 There are multiple Java implementations which you can use.
 link:https://openjdk.java.net/[OpenJDK] is the most popular one at the moment, we will use it in this guide.
 
-Update the Debian apt repositories, install OpenJDK 17, and check the installation with the commands:
+Update the Debian apt repositories, install OpenJDK 21, and check the installation with the commands:
 [source,bash]
 ----
 sudo apt update
-sudo apt install fontconfig openjdk-17-jre
+sudo apt install fontconfig openjdk-21-jre
 java -version
-openjdk version "17.0.8" 2023-07-18
-OpenJDK Runtime Environment (build 17.0.8+7-Debian-1deb12u1)
-OpenJDK 64-Bit Server VM (build 17.0.8+7-Debian-1deb12u1, mixed mode, sharing)
+openjdk 21.0.8 2025-07-15
+OpenJDK Runtime Environment (build 21.0.8+9-Debian-1)
+OpenJDK 64-Bit Server VM (build 21.0.8+9-Debian-1, mixed mode, sharing)
 ----
 
 [NOTE]
@@ -108,16 +105,15 @@ You can install Jenkins through `dnf`. You need to add the Jenkins repository fr
 === Long Term Support release
 
 A https://www.jenkins.io/download/lts[LTS (Long-Term Support) release] is chosen every 12 weeks from the stream of regular releases as the stable release for that time period.
-It can be installed from the link:https://pkg.jenkins.io/redhat-stable/[`redhat-stable`] yum repository.
+It can be installed from the link:https://pkg.jenkins.io/rpm-stable/[`rpm-stable`] yum repository.
 
 [source,bash]
 ----
 sudo wget -O /etc/yum.repos.d/jenkins.repo \
-    https://pkg.jenkins.io/redhat-stable/jenkins.repo
-sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
+    https://pkg.jenkins.io/rpm-stable/jenkins.repo
 sudo dnf upgrade
 # Add required dependencies for the jenkins package
-sudo dnf install fontconfig java-17-openjdk
+sudo dnf install fontconfig java-25-openjdk
 sudo dnf install jenkins
 sudo systemctl daemon-reload
 ----
@@ -125,16 +121,15 @@ sudo systemctl daemon-reload
 === Weekly release
 
 A new release is produced weekly to deliver bug fixes and features to users and plugin developers.
-It can be installed from the link:https://pkg.jenkins.io/redhat/[`redhat`] yum repository.
+It can be installed from the link:https://pkg.jenkins.io/rpm/[`rpm`] yum repository.
 
 [source,bash]
 ----
 sudo wget -O /etc/yum.repos.d/jenkins.repo \
-    https://pkg.jenkins.io/redhat/jenkins.repo
-sudo rpm --import https://pkg.jenkins.io/redhat/jenkins.io-2023.key
+    https://pkg.jenkins.io/rpm/jenkins.repo
 sudo dnf upgrade
 # Add required dependencies for the jenkins package
-sudo dnf install fontconfig java-17-openjdk
+sudo dnf install fontconfig java-25-openjdk
 sudo dnf install jenkins
 ----
 
@@ -205,16 +200,15 @@ You need to choose either the Jenkins Long Term Support release or the Jenkins w
 === Long Term Support release
 
 A https://www.jenkins.io/download/lts[LTS (Long-Term Support) release] is chosen every 12 weeks from the stream of regular releases as the stable release for that time period.
-It can be installed from the link:https://pkg.jenkins.io/redhat-stable/[`redhat-stable`] yum repository.
+It can be installed from the link:https://pkg.jenkins.io/rpm-stable/[`rpm-stable`] yum repository.
 
 [source,bash]
 ----
 sudo wget -O /etc/yum.repos.d/jenkins.repo \
-    https://pkg.jenkins.io/redhat-stable/jenkins.repo
-sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
+    https://pkg.jenkins.io/rpm-stable/jenkins.repo
 sudo yum upgrade
 # Add required dependencies for the jenkins package
-sudo yum install fontconfig java-17-openjdk
+sudo yum install fontconfig java-21-openjdk
 sudo yum install jenkins
 sudo systemctl daemon-reload
 ----
@@ -222,16 +216,15 @@ sudo systemctl daemon-reload
 === Weekly release
 
 A new release is produced weekly to deliver bug fixes and features to users and plugin developers.
-It can be installed from the link:https://pkg.jenkins.io/redhat/[`redhat`] yum repository.
+It can be installed from the link:https://pkg.jenkins.io/rpm/[`rpm`] yum repository.
 
 [source,bash]
 ----
 sudo wget -O /etc/yum.repos.d/jenkins.repo \
-    https://pkg.jenkins.io/redhat/jenkins.repo
-sudo rpm --import https://pkg.jenkins.io/redhat/jenkins.io-2023.key
+    https://pkg.jenkins.io/rpm/jenkins.repo
 sudo yum upgrade
 # Add required dependencies for the jenkins package
-sudo yum install fontconfig java-17-openjdk
+sudo yum install fontconfig java-21-openjdk
 sudo yum install jenkins
 ----
 
